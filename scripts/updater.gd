@@ -172,21 +172,32 @@ func install_update(zip_path: String) -> String:
 	var zip_abs := ProjectSettings.globalize_path(zip_path)
 	var staging := dir + "/staging"
 	var script_path := dir + "/install.sh"
-	var script := "#!/bin/sh\nset -e\n"
-	script += "while kill -0 %d 2>/dev/null; do sleep 0.3; done\n" % OS.get_process_id()
-	script += "rm -rf \"%s\" \"%s.old\"\n" % [staging, bundle]
-	script += "mkdir -p \"%s\"\n" % staging
-	script += "ditto -x -k \"%s\" \"%s\"\n" % [zip_abs, staging]
-	script += "mv \"%s\" \"%s.old\"\n" % [bundle, bundle]
-	script += "if ! mv \"%s/Pulsebreak.app\" \"%s\"; then mv \"%s.old\" \"%s\"; exit 1; fi\n" % [staging, bundle, bundle, bundle]
-	script += "rm -rf \"%s.old\" \"%s\"\n" % [bundle, staging]
-	script += "open \"%s\"\n" % bundle
+	# Paths are positional arguments, never shell source. Quoted expansions do
+	# not evaluate command substitutions embedded in filenames.
+	var script := installer_script()
 	var file := FileAccess.open(script_path, FileAccess.WRITE)
 	if file == null:
 		return "cannot write installer"
 	file.store_string(script)
 	file.close()
 	OS.execute("chmod", ["+x", script_path])
-	if OS.create_process("/bin/sh", [script_path]) < 0:
+	if OS.create_process("/bin/sh", [script_path, str(OS.get_process_id()), staging, bundle, zip_abs]) < 0:
 		return "cannot start installer"
 	return ""
+
+static func installer_script() -> String:
+	return """#!/bin/sh
+set -eu
+pid="$1"
+staging="$2"
+bundle="$3"
+archive="$4"
+while kill -0 "$pid" 2>/dev/null; do sleep 0.3; done
+rm -rf "$staging" "$bundle.old"
+mkdir -p "$staging"
+ditto -x -k "$archive" "$staging"
+mv "$bundle" "$bundle.old"
+if ! mv "$staging/Pulsebreak.app" "$bundle"; then mv "$bundle.old" "$bundle"; exit 1; fi
+rm -rf "$bundle.old" "$staging"
+open "$bundle"
+"""

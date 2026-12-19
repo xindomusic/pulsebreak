@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0 — 2026-12-19 — Skybound
+
+- Rebuilt the game in Unreal Engine 5.8 for Apple Silicon. The previous [2.0.0 Godot release](https://github.com/xindomusic/pulsebreak/releases/tag/v2.0.0) remains available for Intel and Apple Silicon Macs.
+- Restored the sector campaign alongside Classic Arena. Added airborne relays, moving gates, checkpoint upgrades, score banking and recurring Guardian fights.
+- Rebuilt Kestrel in C++ and added tactical, exterior and first-person cameras. Press V to enter the visor, hold right mouse to focus and use the bracket keys to adjust look speed.
+- Extended visor targeting to 28 metres, added cover checks and target lead, and tuned jumps, braking and landing visibility. Restart is now a pause-menu action. R is unbound.
+- Added three original orchestral tracks and spatial effects for combat and flight.
+
 ## 1.4.3 — 2026-10-23 — Art-pass hill-climb (ui16, 10 attempts)
 
 - Design-research-led art pass ([docs/ui-9-design-research.md](docs/ui-9-design-research.md), Direction A "Instrument Vector") executed as 10 scored hill-climb attempts under the skill's new art-pass mode: pre-score gates (grayscale parse, 24px B/W icons, thumbnail squint), one whole system per attempt, written diagnosis on every rejection. Full record: [qa/ui16-review.md](qa/ui16-review.md). Fresh baseline for the shipped 1.4.2 UI measured 5.60.

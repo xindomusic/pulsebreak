@@ -1,6 +1,14 @@
 # Pulsebreak — asset origins and notices
 
-## Project code and assets
+## Skybound 3.0.0
+
+The macOS build uses Unreal Engine 5.8. Unreal® Engine, Copyright 1998–2026, Epic Games, Inc. All rights reserved. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.
+
+The C++ model builders and gameplay code are under `unreal/Source/PulsebreakUE/`. Project artwork, models and materials are under `unreal/SrcAssets/` and `unreal/Content/`. The Skybound score and effects use ElevenLabs generations from project-written prompts. See [score.py](tools/sky22/score.py) and [prepare.py](tools/sky22/prepare.py) for the source briefs and mix preparation. The app includes the audio for offline play.
+
+Barlow, Barlow Condensed and IBM Plex Mono are distributed under the SIL Open Font License 1.1. The release includes the two OFL notices beside this file under `Contents/Resources/`.
+
+## Earlier Godot versions
 
 The game code, interface, icon and procedural 3D geometry were created for this project with Codex assistance. Models and environment geometry are constructed in `scripts/art.gd` and `scripts/showcase_art.gd`; no external artwork, models, textures or sample packs were imported.
 

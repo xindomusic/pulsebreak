@@ -1,89 +1,59 @@
-# Pulsebreak
+# Pulsebreak Skybound
 
-**Steal the storm. Break the machine.** A native Mac arena roguelite with endless generated sectors, evolving weapons, and an original dubstep soundtrack.
+Pilot Kestrel through an orbital shipyard. Dash into enemy fire to steal its energy, then spend it on a shockwave that clears the deck.
 
-**[Download Pulsebreak 1.4.3 for Mac](https://github.com/xindomusic/pulsebreak/releases/download/v1.4.3/Pulsebreak-1.4.3-macOS-universal.zip)** · [All releases](https://github.com/xindomusic/pulsebreak/releases) · [Changelog](CHANGELOG.md)
+**[Download 3.0.0 for Apple Silicon](https://github.com/xindomusic/pulsebreak/releases/download/v3.0.0/Pulsebreak-3.0.0-macOS-arm64.zip)** · [Gameplay trailer](https://github.com/xindomusic/pulsebreak/releases/download/v3.0.0/Pulsebreak-Skybound-Gameplay-Trailer.mp4) · [Release notes and checksums](https://github.com/xindomusic/pulsebreak/releases/tag/v3.0.0)
 
-Unzip **Pulsebreak.app**, move it to Applications, and choose **Begin Skybound**. The universal app runs on Apple Silicon and Intel Macs, fully offline — no account, no API key, no Godot required. It is ad-hoc signed rather than Apple-notarized; see the [first-launch guidance](docs/GETTING_STARTED.md#play-the-download) if macOS asks before opening it.
+[![Pulsebreak Skybound title screen with Kestrel above the foundry](qa/kestrel/title.png)](https://github.com/xindomusic/pulsebreak/releases/tag/v3.0.0)
 
-![Pulsebreak title screen and courier mech](docs/images/resonance-title.png)
+## Play on Mac
 
-[Hear Prism Drive](docs/audio/prism/prism_drive.mp3) · [Music and combat preview](docs/audio/prism/battle_preview.mp3)
+The standalone app requires **Apple Silicon and macOS 14 or later**. Unzip the download, move **Pulsebreak Skybound.app** to Applications, and open it. The app is ad-hoc signed and has no Apple notarization. The game runs offline and includes its soundtrack.
 
-## The game
+This Unreal Engine edition installs separately from the Godot game. For Intel Macs, the [universal 2.0.0 build](https://github.com/xindomusic/pulsebreak/releases/tag/v2.0.0) remains available.
 
-Fly a winged courier mech through a sky-foundry heist. Your weapons fire on their own — the game is movement, timing, and one core move:
+## Your first flight
 
-1. **Dash through orange shots** to absorb them and steal their energy.
-2. **Spend stored energy on a pulse.** More charge means a larger, stronger blast.
-3. **Jump and glide** over low shots, gates, and ground hazards; read each enemy's warning before it commits.
-4. **Install upgrades** at checkpoints, then push into the next sector or bank your score.
+Press **Enter** on **Begin Skybound**. Hold **W + F** to fly through the first blue relay, then follow the marker to the next one. A glide relay requires you to keep holding **F** as you cross. Clear the remaining machines and fly north through the open gate.
 
-Two ways to play:
+At each checkpoint, pick an upgrade to keep going or press **E** to bank your run. The first three sectors take you through Skyport, Solar Foundry and Tempest Core. Later sectors vary the route, gates and hazards.
 
-- **Begin Skybound** — endless generated sectors across three environment styles. Clear machines, reach airborne relays, cross moving gates, and face recurring Guardians as the run deepens. No two stretches repeat: route and modifier combinations cycle so sectors stop feeling like reruns, and modifiers stack from sector 7.
-- **Classic** — the original six-minute survival run ending at the Reactor Guardian.
+For a single arena fight, select **Classic Arena**. Survive five minutes, then defeat the Reactor Guardian.
 
-New to it? **Practice the Heist** teaches the dash-and-pulse move in a few minutes.
-
-## What's inside
-
-- **4 weapon families** — Vector Carbine, Shatter Cannon, Arc Relay, Nova Lance — each evolving through 5 ranks with distinct projectiles and feedback.
-- **9 reactor upgrades**, three marks each, with family resonances when you complete a set.
-- **The Hangar** — spend salvage cores earned on every run for permanent perks.
-- **5 enemy roles** including the splitting Splitter, elite affixes in deep sectors, repair cores, and two-phase Guardians.
-- **4 UI themes** — Aerospace, Foundry, Abyss, Blueprint — switchable instantly in Settings.
-- **Self-updating** — the app can check for new versions on launch, download with checksum verification, and relaunch into the update. Toggle it in Settings.
-- **Original soundtrack** — a full half-time dubstep arrangement whose intensity follows the fight.
-- **Remappable keyboard controls**, Assist mode, Low Effects mode, volume and screen-shake settings.
-
-![Combat in the arena](docs/images/combat.png)
-
-## What's new in 1.4.3
-
-- Arena floor reworked for readability: quieter deck, dimmer inlays, so mechs and shots stand out by contrast.
-- Every upgrade and perk icon redrawn as part of one bold, consistent set — recognizable at a glance.
-- Mechs and enemies are larger on screen; pulse shockwaves now stop at the arena edge; the space around the arena has depth instead of flat black.
-- Gameplay, themes, sector generation, and saves are unchanged from 1.4.2. Existing players receive this through the in-app updater.
+| First-person combat | Reactor Guardian |
+| --- | --- |
+| ![Kestrel aiming at a gunner through the visor](qa/kestrel/combat.png) | ![Tactical view of the Guardian fight](qa/kestrel/guardian.png) |
 
 ## Controls
 
-| Control | Action |
-|---|---|
-| WASD / arrow keys | Move |
-| Space | Dash |
-| E | Release a pulse |
-| F | Jump; hold to glide |
-| Q | Switch unlocked weapons |
-| 1 / 2 / 3 | Select an upgrade |
-| Esc | Pause / resume / back |
-| F11 | Toggle fullscreen |
+| Input | Action |
+| --- | --- |
+| W A S D or arrows | Move |
+| Space or left Shift | Dash through orange projectiles to absorb them |
+| E | Release a charged pulse during combat, or bank at a Skybound checkpoint |
+| F | Jump, then hold to glide |
+| V | Switch between tactical and first-person views |
+| Mouse / hold right mouse | Look around / focus for precision aiming |
+| [ and ] | Lower or raise first-person look speed. The default is 4 of 10 |
+| C / mouse wheel | Toggle the exterior mech camera / zoom in that view |
+| 1, 2, 3 | Choose an upgrade |
+| W and S / Enter | Select a menu item / confirm |
+| M | Cycle music volume |
+| Esc or P | Pause or resume. Choose Restart Run from the pause menu |
 
-Menus also accept mouse clicks. Switching to another app pauses live combat. Full details in the [player guide](docs/GAMEPLAY.md).
+Kestrel fires automatically. In first person, bring a machine near the reticle to acquire it within 28 metres. Gold brackets show your target. Hold right mouse to narrow the field of view and slow both turning and movement. The game saves your look speed locally.
 
-## Run from source
+## Build from source
 
-1. Install the **Godot 4.7.2** editor from the [official release](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable).
-2. Clone this repository and import `project.godot`.
-3. Press **F5** to run.
+The current project is [unreal/PulsebreakUE.uproject](unreal/PulsebreakUE.uproject). The Mac scripts expect Unreal Engine 5.8 at `/Users/Shared/Epic Games/UE_5.8` and Xcode at `/Applications/Xcode.app`. From the repository root, build and launch the development app with the following commands.
 
 ```sh
-git clone https://github.com/xindomusic/pulsebreak.git
-cd pulsebreak
+zsh tools/kestrel/package.sh
+zsh "Play Pulsebreak Skybound.command"
 ```
 
-The [getting-started guide](docs/GETTING_STARTED.md) covers command-line setup and troubleshooting; the [Mac export guide](docs/MACOS_EXPORT.md) covers building a standalone `.app`.
+Run `zsh tools/kestrel/test_package.sh` with Python 3 installed to check the signature, both game modes, camera controls and flight replay. See [the replay guide](qa/kestrel/README.md) for the individual tests.
 
-## Documentation
+For a release ZIP, run `zsh tools/kestrel/package.sh shipping` followed by `zsh tools/kestrel/archive.sh`. The archive and SHA-256 checksum go into `build/release-3.0.0/`.
 
-| Guide | What it covers |
-|---|---|
-| [Gameplay](docs/GAMEPLAY.md) | Controls, combat rules, enemies, upgrades, the Hangar |
-| [Getting started](docs/GETTING_STARTED.md) | Download, first launch, source setup, saves |
-| [Changelog](CHANGELOG.md) | What changed in each release |
-| [Mac export](docs/MACOS_EXPORT.md) | Building and signing the standalone app |
-| [Contributing](CONTRIBUTING.md) | Reporting bugs and proposing changes |
-
-## Notes
-
-Pulsebreak is built with [Godot](https://godotengine.org/) 4.7.2. It plays fully offline and makes no network calls except the optional update check. See [LICENSES.md](LICENSES.md) for asset provenance and engine notices; public source visibility does not by itself grant an open-source license to the original game content.
+[Changelog](CHANGELOG.md) · [Asset and engine notices](LICENSES.md) · [Original score](docs/audio/sky22/) · [Earlier releases](https://github.com/xindomusic/pulsebreak/releases)

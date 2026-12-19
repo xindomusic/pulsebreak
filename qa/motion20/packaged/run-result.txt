@@ -1,0 +1,15 @@
+LogTemp: Display: PULSE_GENERATED_AUDIO loaded=12 expected=12
+LogTemp: Display: PULSE_SHOT 01_title t=3.0 elapsed=0.0
+LogTemp: Display: PULSE_SHOT 02_howto t=4.4 elapsed=0.0
+LogTemp: Display: PULSE_SHOT 03_combat_early t=13.0 elapsed=7.2
+LogTemp: Display: PULSE_SHOT 05_pulse t=14.0 elapsed=7.8
+LogTemp: Display: PULSE_SHOT 04_harvest t=17.4 elapsed=11.1
+LogTemp: Display: PULSE_SHOT 06_upgrade t=29.4 elapsed=50.0
+LogTemp: Display: PULSE_SHOT 07_combat_late t=43.0 elapsed=203.8
+LogTemp: Display: PULSE_SHOT 08_pause t=45.8 elapsed=205.2
+LogTemp: Display: PULSE_SHOT 09_hero t=48.6 elapsed=207.2
+LogTemp: Display: PULSE_SHOT 10_boss t=60.0 elapsed=308.1
+LogTemp: Display: PULSE_SHOT 11_boss_phase2 t=66.4 elapsed=313.4
+LogTemp: Display: PULSE_SHOT 12_results t=75.7 elapsed=317.4
+LogTemp: Display: PULSE_STATS kills=90 harvested=15 pulses=9 perfect=12 dmgTaken=50 maxCombo=50 score=42813 upgrades=7 assistHeals=0 avgFps=63.5 victory=1 enemyShots=46 dashes=12
+LogInit: Display: PreExit Game.

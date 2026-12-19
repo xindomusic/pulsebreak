@@ -1,0 +1,7 @@
+Packaged executable: build/art18/Mac/PulsebreakUE.app/Contents/MacOS/PulsebreakUE
+Completed automated run; process exit0. Captured tool stdout:
+LogTemp: Display: PULSE_SHOT 12_results t=75.7 elapsed=316.8
+LogTemp: Display: PULSE_STATS kills=87 harvested=20 pulses=10 perfect=14 dmgTaken=14 maxCombo=95 score=60539 upgrades=7 assistHeals=0 avgFps=96.7 victory=1 enemyShots=43 dashes=14
+LogInit: Display: PreExit Game.
+
+The scripted average FPS is not a human gameplay benchmark. Packaged screenshot requests logged but files were not found in the requested output directory. Computer-use screenshot verification failed with invalid screen capture size(0,0), then returned after an unusually long tool delay. Native editor-game screenshots are the visual review evidence; no packaged screenshot verification claimed.

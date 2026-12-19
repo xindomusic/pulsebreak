@@ -10,7 +10,7 @@ import bpy
 import bpy_helpers as H
 
 ROOT = "/Users/xinboonchen/Projects/pulsebreak"
-MODELS = os.path.join(ROOT, "assets", "models")
+MODELS = os.path.join(ROOT, "assets", "blender", "art18_enemies")
 PREVIEW = "/tmp/pb-assets"
 os.makedirs(MODELS, exist_ok=True); os.makedirs(PREVIEW, exist_ok=True)
 COL = None
@@ -68,13 +68,33 @@ def plate(parent, name, center_g, size_g, mat, rot_g=(0, 0, 0), bevel=0.012):
     return place(o, parent, center_g, rot_g)
 
 def shell(parent, name, center_g, size_g, mat, rot_g=(0, 0, 0), bevel=0.02, levels=1):
+    # Sloped cast hull instead of inflated subdivision boxes.
     sx, sy, sz = size_g
-    o = H.add_box(name, size=(sx, sz, sy), bevel=min(bevel, min(sx, sy, sz) * 0.32), mat=mat, collection=COL)
-    _smooth(o, levels)
-    return place(o, parent, center_g, rot_g)
+    o = H.add_box(name, size=(sx, sz, sy), bevel=0, mat=mat, collection=COL)
+    for v in o.data.vertices:
+        if v.co.z > 0:
+            v.co.x *= .64
+            v.co.y *= .74
+    H.add_modifier(o, "BEVEL", width=min(bevel,min(sx,sy,sz)*.16), segments=3)
+    H.add_modifier(o, "WEIGHTED_NORMAL", keep_sharp=True)
+    H.shade_smooth(o, angle=35)
+    place(o, parent, center_g, rot_g)
+    if sx > .28 and sz > .22 and sy > .2:
+        dark=bpy.data.materials.get("DarkFrame") or mat
+        steel=bpy.data.materials.get("Titanium") or mat
+        plate(o,name+"Access",(0,sy*.505,0),(sx*.48,.018,sz*.52),dark,bevel=.006)
+        for i in range(4):
+            plate(o,name+"Cooling"+str(i),(0,sy*.525,(i-1.5)*sz*.1),(sx*.40,.014,sz*.035),steel,bevel=.003)
+        for i,x in enumerate((-.24*sx,.24*sx)):
+            for j,z in enumerate((-.26*sz,.26*sz)):
+                cyl(o,name+"Latch"+str(i)+str(j),(x,sy*.52,z),(.012,.015,.012),steel,verts=6)
+    return o
 
 def ball(parent, name, center_g, radii_g, mat, rot_g=(0, 0, 0), levels=0):
-    # Spheres are already smooth; subdivision would only bloat swarm enemies.
+
+    if any(key in name for key in ("TurretDome", "HeadDome", "Shoulder", "Pauldron")):
+        return shell(parent,name,center_g,tuple(r*2 for r in radii_g),mat,rot_g,bevel=.025)
+    # Spheres are retained for true ball joints.
     o = H.add_sphere(name, radius=1.0, scale=(radii_g[0], radii_g[2], radii_g[1]), mat=mat,
                      segments=32, rings=20, collection=COL)
     _smooth(o, levels)
@@ -429,9 +449,11 @@ def main():
         for _, r in roots:
             r.location.x = 0
         bpy.context.view_layer.update()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(MODELS,"enemies_art18.blend"))
     for name, r in roots:
         export_glb(r, name + ".glb")
     print("ENEMIES2 DONE")
 
 
-main()
+if __name__ == "__main__":
+    main()
